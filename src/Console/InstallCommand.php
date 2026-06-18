@@ -40,27 +40,6 @@ class InstallCommand extends Command
             '--force'   => true
         ]);
 
-        $this->registerMenuAuthorizationMiddleware();
-
         $this->info('Menu scaffolding installed successfully.');
-    }
-
-    /**
-     * Register the Menu authorization middleware in the application Kernel file.
-     *
-     * @return void
-     */
-    protected function registerMenuAuthorizationMiddleware()
-    {
-        $kernelFile = file_get_contents(app_path('Http/Kernel.php'));
-        if (Str::contains($kernelFile, '\\PhpCollective\\MenuMaker\\Http\\Middleware\\VerifyMenuAuthorization::class')) {
-            return;
-        }
-
-        file_put_contents(app_path('Http/Kernel.php'), str_replace(
-            "\\Illuminate\Auth\Middleware\Authorize::class,".PHP_EOL,
-            "\\Illuminate\Auth\Middleware\Authorize::class,".PHP_EOL."        'menu' => \\PhpCollective\MenuMaker\Http\Middleware\VerifyMenuAuthorization::class,".PHP_EOL,
-            $kernelFile
-        ));
     }
 }
